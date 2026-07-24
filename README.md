@@ -1,2 +1,2 @@
-# TXD_EDITER---TXD-Tool-Android-on-PCก
-TXD Editor (Android on PC) 
+# TXD Editor — TXD Tool for Android on PC
+> Texture Management Utility for Android Games on PC
