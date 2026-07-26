@@ -8,7 +8,7 @@
 
 Desktop application for opening, inspecting, previewing, exporting, importing,
 replacing, and deleting textures in GTA SA Android Texture Databases
-(`.txt/.dat/.toc`), with a focus on Friendly City compatibility.
+(`.txt/.dat/.toc`).
 
 ## Features
 

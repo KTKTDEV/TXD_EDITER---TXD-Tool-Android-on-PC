@@ -8,7 +8,6 @@
 
 โปรแกรม Desktop สำหรับเปิด ตรวจสอบ ดูตัวอย่าง export, import, replace และลบ
 Texture ใน GTA SA Android Texture Database (`.txt/.dat/.toc`)
-โดยเน้นความเข้ากันได้กับ Friendly City
 
 ## ความสามารถ
 
