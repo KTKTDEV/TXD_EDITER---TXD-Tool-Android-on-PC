@@ -1,59 +1,64 @@
 # TXD Editor — TXD Tool for Android on PC
+
 > Texture Management Utility for Android Games on PC
 
 > If the project becomes fully complete and stable, I plan to release it as an open-source project.
 
-Desktop app สำหรับเปิด ตรวจสอบ preview export, import, replace และ delete texture ใน GTA SA
-Android Texture Database (`.txt/.dat/.toc`) โดยเน้นความเข้ากันได้กับ Friendly City
+**Thai:** [README_TH.md](README_TH.md)
 
-## ความสามารถ
+Desktop application for opening, inspecting, previewing, exporting, importing,
+replacing, and deleting textures in GTA SA Android Texture Databases
+(`.txt/.dat/.toc`), with a focus on Friendly City compatibility.
 
-- UI แบบ simple modern พร้อมค้นหาแบบ debounce และ preview cache
-- เลือก texture หลายรายการด้วย checkbox
-- Rename เดี่ยว หรือ Batch Rename แบบ `Ex_01`, `Ex_02`, ...
-- Copy activity log ลง Clipboard ได้
-- เก็บ event/error log พร้อม traceback ที่
+## Features
+
+- Simple modern UI with debounced search and preview caching
+- Multi-select textures with checkboxes
+- Single or batch rename, for example `Ex_01`, `Ex_02`, ...
+- Copy activity logs to the clipboard
+- Event and error logs with tracebacks at
   `%USERPROFILE%\.mobile-txd-studio\logs\mobile-txd-studio.log`
-- Import PNG/JPEG/TXD, Replace, Delete และ Rename ผ่าน working copy ก่อน Commit
-- แปลง EXIF orientation และ ICC color profile ของ PNG/JPEG เป็น sRGB ก่อนเข้ารหัส
-- อ่าน TXD ปกติและ wrapper แบบ Z2HM พร้อมตรวจแจ้งไฟล์ XR!Z/LZO โดยเฉพาะ
-- Preview ได้ทั้ง DXT1/DXT5, ETC1, RGBA4444, RGBA5551, RGB565 และ RGBA8888
+- Import PNG/JPEG/TXD, replace, delete, and rename through a working copy before commit
+- Convert PNG/JPEG EXIF orientation and ICC color profiles to sRGB before encoding
+- Read standard TXD files and Z2HM wrappers, with explicit warnings for XR!Z/LZO files
+- Preview DXT1/DXT5, ETC1, RGBA4444, RGBA5551, RGB565, and RGBA8888 textures
 
-## หลักความปลอดภัย
+## Safety and Data Protection
 
-- ไม่เขียนฐานต้นฉบับจากหน้า UI โดยตรง
-- ทุกการแก้ไขทำใน working copy ก่อน
-- ตรวจโครงสร้าง DAT/TOC และ hash ก่อน commit
-- สร้าง snapshot ของไฟล์ที่ได้รับผลกระทบ
-- ใช้ atomic replace และ rollback เมื่อ post-write validation ไม่ผ่าน
-- Import PNG/JPEG หลายไฟล์และ Import TXD ได้ โดยชื่อซ้ำจะ Rename อัตโนมัติเป็นค่าเริ่มต้น
-- Replace และ Delete แยกเป็นคำสั่งชัดเจน และทำงานผ่าน transaction เดียวกัน
-- สร้าง `.tmb` ใหม่เมื่อพบโครงสร้าง record ที่รองรับ; ถ้าเป็น variant ที่ไม่รู้จักจะเก็บ
-  ไฟล์เดิมไว้และแสดงคำเตือน
+- The UI never writes directly to the original database
+- All edits are made in a working copy first
+- DAT/TOC structure and hashes are checked before commit
+- Snapshots are created for affected files
+- Atomic replacement and rollback are used when post-write validation fails
+- Duplicate names from PNG/JPEG and TXD imports are renamed automatically by default
+- Replace and delete are separate commands handled in a single transaction
+- A new `.tmb` file is created when the record structure is supported; unknown variants
+  keep the original file and display a warning
 
 ## Requirements
 
 - Windows desktop environment
 - Python 3.11 or newer
 - [uv](https://docs.astral.sh/uv/) for environment and dependency management
-- The project dependencies listed in `pyproject.toml`
+- Project dependencies listed in `pyproject.toml`
 
-Install the runtime and development dependencies with:
+Install the runtime and development dependencies:
 
 ```powershell
 uv sync --extra dev
 ```
 
-## เริ่มใช้งาน
+## Run
 
 ```powershell
 uv sync --extra dev
 uv run mobile-txd-studio
 ```
 
-หรือดับเบิลคลิก `Start-Mobile-TXD-Studio.bat`
+Alternatively, double-click `Start-Mobile-TXD-Studio.bat`.
 
-เลือกโฟลเดอร์ `texdb` หรือวาง path ลงในช่อง Project แล้วกด `เปิดโปรเจกต์`
+Select a `texdb` folder or enter its path in the Project field, then click
+`Open Project`.
 
 ## Build from Source
 
