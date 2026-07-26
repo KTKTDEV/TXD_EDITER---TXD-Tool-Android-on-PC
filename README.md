@@ -1,6 +1,7 @@
 # TXD Editor — TXD Tool for Android on PC
-
 > Texture Management Utility for Android Games on PC
+
+> If the project becomes fully complete and stable, I plan to release it as an open-source project.
 
 Desktop app สำหรับเปิด ตรวจสอบ preview export, import, replace และ delete texture ใน GTA SA
 Android Texture Database (`.txt/.dat/.toc`) โดยเน้นความเข้ากันได้กับ Friendly City
