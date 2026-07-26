@@ -1,0 +1,9 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+build/
+dist/
+dist-*/
+*.spec
+.mobile-txd-studio/
